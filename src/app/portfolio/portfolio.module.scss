@@ -1,0 +1,634 @@
+.portfolioPage {
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+.container {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 110px 0 120px;
+    background: var(--surface-secondary);
+}
+
+.heroBackground {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        radial-gradient(circle at 80% 40%,
+            color-mix(in srgb, var(--primary) 15%, transparent),
+            transparent 35%),
+        linear-gradient(135deg,
+            var(--surface-secondary),
+            var(--background));
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.heroContent h1 {
+    max-width: 720px;
+    margin: 0 0 24px;
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.055em;
+
+    span {
+        display: block;
+        color: var(--primary);
+    }
+}
+
+.heroContent>p {
+    max-width: 570px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.08rem;
+    line-height: 1.85;
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.primaryButton,
+.secondaryButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        transform 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease;
+
+    &:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.primaryButton {
+    background: var(--primary);
+    color: #fff;
+
+    &:hover {
+        background: var(--primary-hover);
+    }
+}
+
+.secondaryButton {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+
+    &:hover {
+        border-color: var(--primary);
+    }
+}
+
+.heroVisual {
+    position: relative;
+    display: grid;
+    min-height: 390px;
+    place-items: center;
+}
+
+.visualOrb {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    box-shadow:
+        0 0 80px color-mix(in srgb, var(--primary) 15%, transparent),
+        inset 0 0 50px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.visualCard {
+    position: relative;
+    z-index: 1;
+    width: min(360px, 100%);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-4deg);
+}
+
+.visualCardHeader {
+    display: flex;
+    gap: 7px;
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+
+    span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--text-muted);
+    }
+}
+
+.visualCardContent {
+    padding: 28px;
+}
+
+.visualIcon {
+    display: grid;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 24px;
+    place-items: center;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--primary) 13%, transparent);
+    color: var(--primary);
+}
+
+.visualLines {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 25px;
+
+    span {
+        height: 9px;
+        border-radius: 20px;
+        background: var(--surface-secondary);
+
+        &:first-child {
+            width: 85%;
+        }
+
+        &:last-child {
+            width: 55%;
+        }
+    }
+}
+
+.visualGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+
+    span {
+        height: 65px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-secondary);
+    }
+}
+
+.visualFooter {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+
+    span {
+        height: 8px;
+        border-radius: 10px;
+        background: var(--primary);
+        opacity: 0.5;
+
+        &:first-child {
+            width: 35%;
+        }
+
+        &:last-child {
+            width: 20%;
+            opacity: 0.2;
+        }
+    }
+}
+
+.floatingBadge {
+    position: absolute;
+    right: -5px;
+    bottom: 35px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 17px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    svg {
+        color: var(--primary);
+    }
+}
+
+.introduction,
+.otherSection,
+.capabilitiesSection {
+    padding: 95px 0;
+}
+
+.sectionHeading {
+    max-width: 720px;
+    margin: 0 auto 55px;
+    text-align: center;
+
+    h2 {
+        margin: 0 0 20px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            color: var(--primary);
+        }
+    }
+
+    p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.85;
+    }
+}
+
+.featuredSection {
+    padding: 95px 0;
+    background: var(--surface-secondary);
+    scroll-margin-top: 90px;
+}
+
+.sectionTop {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 42px;
+
+    h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+    }
+
+    >p {
+        max-width: 390px;
+        margin: 0;
+        color: var(--text-secondary);
+        line-height: 1.8;
+    }
+}
+
+.projectGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.projectCard {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    transition:
+        transform 200ms ease,
+        box-shadow 200ms ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+}
+
+.projectVisual {
+    position: relative;
+    display: flex;
+    min-height: 190px;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at center,
+            color-mix(in srgb, var(--primary) 17%, transparent),
+            transparent 65%),
+        var(--surface-secondary);
+}
+
+.projectNumber {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.projectIcon {
+    display: grid;
+    width: 82px;
+    height: 82px;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-md);
+}
+
+.projectType {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.projectContent {
+    padding: 27px;
+
+    h3 {
+        margin: 10px 0 12px;
+        font-size: 1.35rem;
+        font-weight: 800;
+    }
+
+    >p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+}
+
+.conceptLabel {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.technologyList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+
+    span {
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface-secondary);
+        color: var(--text-secondary);
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+}
+
+.projectDetails {
+    display: grid;
+    gap: 18px;
+    margin-top: 25px;
+    padding-top: 23px;
+    border-top: 1px solid var(--border);
+
+    strong {
+        font-size: 0.85rem;
+    }
+
+    p {
+        margin: 7px 0 0;
+        color: var(--text-secondary);
+        font-size: 0.84rem;
+        line-height: 1.75;
+    }
+}
+
+.projectLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.otherGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.otherCard,
+.capabilityCard {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    transition:
+        transform 200ms ease,
+        border-color 200ms ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary);
+    }
+
+    h3 {
+        margin: 14px 0 12px;
+        font-size: 1.15rem;
+        font-weight: 800;
+    }
+
+    >p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+        line-height: 1.8;
+    }
+}
+
+.otherIcon,
+.capabilityIcon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+    place-items: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+.capabilitiesSection {
+    background: var(--surface-secondary);
+}
+
+.capabilityGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ctaSection {
+    padding: 95px 0;
+    background:
+        radial-gradient(circle at 80% 50%,
+            color-mix(in srgb, var(--primary) 16%, transparent),
+            transparent 40%),
+        var(--surface);
+}
+
+.ctaContent {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+
+    h2 {
+        margin: 0 0 20px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            color: var(--primary);
+        }
+    }
+
+    p {
+        max-width: 620px;
+        margin: 0 auto 30px;
+        color: var(--text-secondary);
+        line-height: 1.85;
+    }
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .hero .container {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 35px;
+    }
+
+    .otherGrid,
+    .capabilityGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .container {
+        width: min(100% - 36px, 560px);
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero .container {
+        grid-template-columns: 1fr;
+    }
+
+    .heroVisual {
+        min-height: 320px;
+        margin-top: 15px;
+    }
+
+    .visualOrb {
+        width: 250px;
+        height: 250px;
+    }
+
+    .visualCard {
+        max-width: 310px;
+    }
+
+    .floatingBadge {
+        right: 0;
+        bottom: 10px;
+    }
+
+    .introduction,
+    .featuredSection,
+    .otherSection,
+    .capabilitiesSection,
+    .ctaSection {
+        padding: 70px 0;
+    }
+
+    .sectionTop {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .projectGrid,
+    .otherGrid,
+    .capabilityGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .heroActions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primaryButton,
+    .secondaryButton {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .primaryButton,
+    .secondaryButton,
+    .projectCard,
+    .otherCard,
+    .capabilityCard {
+        transition: none;
+    }
+}

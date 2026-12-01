@@ -1,0 +1,678 @@
+@use "../../styles/variables" as vars;
+
+.aboutPage {
+    width: 100%;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+// ------------------------------------------
+// Shared section styles
+// ------------------------------------------
+
+.eyebrow {
+    display: inline-block;
+    color: var(--text-primary);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.sectionHeader {
+    max-width: 700px;
+    margin: 0 auto 3.5rem;
+    text-align: center;
+
+    h2 {
+        margin-top: 0.85rem;
+        color: var(--text-primary);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.045em;
+
+        span {
+            color: var(--text-primary);
+        }
+    }
+
+    p {
+        max-width: 600px;
+        margin: 1rem auto 0;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+}
+
+// ------------------------------------------
+// Hero section
+// ------------------------------------------
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 7rem 0 6.5rem;
+    background:
+        linear-gradient(135deg,
+            var(--background) 0%,
+            var(--surface-secondary) 100%);
+}
+
+.heroGlow {
+    position: absolute;
+    z-index: -1;
+    top: -220px;
+    right: -150px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.07;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.heroContainer {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+.heroContent {
+    h1 {
+        max-width: 720px;
+        margin-top: 1.2rem;
+        color: var(--text-primary);
+        font-size: clamp(2.8rem, 5vw, 4.5rem);
+        font-weight: 850;
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+
+        span {
+            display: block;
+            color: var(--text-primary);
+        }
+    }
+}
+
+.heroDescription {
+    max-width: 600px;
+    margin-top: 1.6rem;
+    color: var(--text-secondary);
+    font-size: 1.08rem;
+    line-height: 1.9;
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.primaryButton,
+.secondaryButton,
+.ctaButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 52px;
+    padding: 0.85rem 1.4rem;
+    border-radius: 9px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.primaryButton {
+    color: var(--button-text);
+    background: var(--primary);
+
+    &:hover {
+        background: var(--primary-hover);
+    }
+}
+
+.secondaryButton {
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    background: var(--surface);
+
+    &:hover {
+    border-color: var(--primary);
+    color: var(--text-primary);
+}
+}
+
+// ------------------------------------------
+// Hero visual
+// ------------------------------------------
+
+.heroVisual {
+    display: grid;
+    min-height: 410px;
+    place-items: center;
+}
+
+.visualOrb {
+    position: relative;
+    display: grid;
+    width: min(100%, 380px);
+    aspect-ratio: 1;
+    place-items: center;
+}
+
+.orbRing,
+.orbRingSecondary {
+    position: absolute;
+    inset: 10%;
+    border: 1px solid var(--primary);
+    border-radius: 50%;
+    opacity: 0.25;
+}
+
+.orbRingSecondary {
+    inset: 22%;
+    border-style: dashed;
+    opacity: 0.35;
+    animation: rotateOrb 35s linear infinite;
+}
+
+.orbCenter {
+    display: flex;
+    width: 155px;
+    height: 155px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    color: var(--text-primary);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+
+    span {
+        color: var(--text-primary);
+        font-size: 1.15rem;
+        font-weight: 850;
+        letter-spacing: 0.14em;
+    }
+}
+
+.floatingNode {
+    position: absolute;
+    display: grid;
+    width: 55px;
+    height: 55px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--text-primary);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+
+.nodeOne {
+    top: 12%;
+    left: 17%;
+}
+
+.nodeTwo {
+    top: 15%;
+    right: 12%;
+}
+
+.nodeThree {
+    right: 18%;
+    bottom: 13%;
+}
+
+// ------------------------------------------
+// Introduction
+// ------------------------------------------
+
+.introduction {
+    padding: 6rem 0;
+}
+
+.introductionGrid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+    gap: 5rem;
+}
+
+.sectionHeading {
+    h2 {
+        margin-top: 1rem;
+        color: var(--text-primary);
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            display: block;
+            color: var(--text-primary);
+        }
+    }
+}
+
+.introductionContent {
+    p {
+        color: var(--text-secondary);
+        font-size: 1.03rem;
+        line-height: 1.9;
+
+        &+p {
+            margin-top: 1.1rem;
+        }
+    }
+}
+
+// ------------------------------------------
+// Mission and vision
+// ------------------------------------------
+
+.missionVision {
+    padding: 5rem 0;
+    background: var(--surface-secondary);
+}
+
+.missionGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.missionCard,
+.visionCard {
+    padding: 2.7rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+
+    h2 {
+        margin-top: 1.2rem;
+        color: var(--text-primary);
+        font-size: 1.7rem;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    p {
+        margin-top: 1rem;
+        color: var(--text-secondary);
+        font-size: 0.96rem;
+        line-height: 1.85;
+    }
+}
+
+.cardIcon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border-radius: 15px;
+    color: var(--text-primary);
+    background: var(--surface-secondary);
+}
+
+.cardEyebrow {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--text-primary);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+// ------------------------------------------
+// Core values
+// ------------------------------------------
+
+.values {
+    padding: 6rem 0;
+}
+
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3rem;
+}
+
+.valueCard {
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow-md);
+    }
+
+    h3 {
+        margin-top: 1.2rem;
+        color: var(--text-primary);
+        font-size: 1.15rem;
+        font-weight: 750;
+    }
+
+    p {
+        margin-top: 0.7rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+}
+
+.valueIcon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--text-primary);
+    background: var(--surface-secondary);
+}
+
+// ------------------------------------------
+// Our approach
+// ------------------------------------------
+
+.approach {
+    padding: 6rem 0;
+    background: var(--surface-secondary);
+}
+
+.approachGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.approachCard {
+    min-width: 0;
+    padding: 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+
+    h3 {
+        margin-top: 1.5rem;
+        color: var(--text-primary);
+        font-size: 1.08rem;
+        font-weight: 800;
+    }
+
+    p {
+        margin-top: 0.65rem;
+        color: var(--text-secondary);
+        font-size: 0.86rem;
+        line-height: 1.75;
+    }
+}
+
+.approachTop {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.stepNumber {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--text-primary);
+    background: var(--surface-secondary);
+    font-size: 0.9rem;
+    font-weight: 850;
+}
+
+.stepConnector {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+}
+
+// ------------------------------------------
+// Closing CTA
+// ------------------------------------------
+
+.ctaSection {
+    padding: 5rem 0;
+}
+
+.ctaContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3.5rem;
+    border-radius: 20px;
+    background: var(--surface-secondary);
+
+    h2 {
+        max-width: 750px;
+        margin-top: 0.8rem;
+        color: var(--text-primary);
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 850;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            color: var(--text-primary);
+        }
+    }
+
+    p {
+        margin-top: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.8;
+    }
+}
+
+.ctaEyebrow {
+    color: var(--text-primary);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.ctaButton {
+    flex-shrink: 0;
+    color: var(--button-text);
+    background: var(--primary);
+
+    &:hover {
+        background: var(--primary-hover);
+    }
+}
+
+// ------------------------------------------
+// Animation
+// ------------------------------------------
+
+@keyframes rotateOrb {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// ------------------------------------------
+// Responsive layouts
+// ------------------------------------------
+
+@media (max-width: 1024px) {
+    .heroContainer {
+        gap: 2rem;
+    }
+
+    .introductionGrid {
+        gap: 3rem;
+    }
+
+    .approachGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .valuesGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 5rem 0 4rem;
+    }
+
+    .heroContainer {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .heroContent {
+        h1 {
+            font-size: clamp(2.5rem, 9vw, 3.6rem);
+        }
+    }
+
+    .heroVisual {
+        min-height: 320px;
+    }
+
+    .visualOrb {
+        max-width: 320px;
+    }
+
+    .introduction {
+        padding: 4.5rem 0;
+    }
+
+    .introductionGrid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .missionGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .values,
+    .approach {
+        padding: 4.5rem 0;
+    }
+
+    .approachGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ctaContainer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 2.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 4rem;
+    }
+
+    .heroActions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primaryButton,
+    .secondaryButton {
+        width: 100%;
+    }
+
+    .heroVisual {
+        min-height: 280px;
+    }
+
+    .visualOrb {
+        max-width: 270px;
+    }
+
+    .orbCenter {
+        width: 125px;
+        height: 125px;
+    }
+
+    .floatingNode {
+        width: 46px;
+        height: 46px;
+    }
+
+    .valuesGrid,
+    .approachGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .missionCard,
+    .visionCard {
+        padding: 1.8rem;
+    }
+
+    .ctaContainer {
+        padding: 1.7rem;
+    }
+
+    .ctaButton {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbRingSecondary {
+        animation: none;
+    }
+
+    .primaryButton,
+    .secondaryButton,
+    .ctaButton,
+    .valueCard {
+        transition: none;
+    }
+
+    .primaryButton:hover,
+    .secondaryButton:hover,
+    .ctaButton:hover,
+    .valueCard:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,76 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100% - 3rem, 1280px);
+    min-height: 82px;
+    margin-inline: auto;
+    gap: 2rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-shrink: 0;
+}
+
+.brandMark {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 0.7rem;
+    color: #F3EEE8;
+    background: var(--brand-deep-teal);
+    font-size: 1.65rem;
+    font-weight: 800;
+}
+
+.brandText {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+
+    span {
+        margin-top: 0.25rem;
+        color: var(--text-muted);
+        font-size: 0.55rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 2rem);
+        min-height: 72px;
+        gap: 1rem;
+    }
+
+    .brandMark {
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    .brandText {
+        font-size: 1.05rem;
+
+        span {
+            font-size: 0.48rem;
+        }
+    }
+}

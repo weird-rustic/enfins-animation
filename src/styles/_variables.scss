@@ -1,0 +1,195 @@
+// ============================================
+// ENFINS DESIGN SYSTEM
+// Global design tokens
+// ============================================
+
+
+// --------------------------------------------
+// BRAND COLORS
+// --------------------------------------------
+
+// Warm Ivory
+$color-warm-ivory: #F3EEE8;
+
+// Deep Teal Green
+$color-deep-teal: #17645F;
+
+// Coral Orange
+$color-coral: #FF6845;
+
+
+// --------------------------------------------
+// LEGACY BRAND VARIABLE COMPATIBILITY
+// --------------------------------------------
+
+// Keep these names because existing components
+// may already reference them.
+
+$color-primary: $color-coral;
+$color-primary-dark: #E95737;
+$color-primary-light: #FFE1D8;
+
+$color-secondary: $color-deep-teal;
+$color-accent: $color-coral;
+
+
+// --------------------------------------------
+// SEMANTIC COLORS
+// --------------------------------------------
+
+$color-success: #16A34A;
+$color-warning: #D97706;
+$color-danger: #DC2626;
+$color-info: #0284C7;
+
+
+// --------------------------------------------
+// LIGHT THEME
+// --------------------------------------------
+
+:root {
+
+  // Brand colors
+  --brand-warm-ivory: #{$color-warm-ivory};
+  --brand-deep-teal: #{$color-deep-teal};
+  --brand-coral: #{$color-coral};
+  --color-coral-light: #FFE1D8;
+
+
+  // Backgrounds
+  --background: var(--brand-warm-ivory);
+  --surface: #FAF7F3;
+  --surface-secondary: #EAE3DB;
+
+
+  // Text
+  --foreground: var(--brand-deep-teal);
+  --text-primary: var(--brand-deep-teal);
+  --text-secondary: #426D68;
+  --text-muted: #718985;
+
+
+  // Brand actions
+  --primary: var(--brand-coral);
+  --primary-hover: #E95737;
+  --accent: var(--brand-coral);
+  --button-text: #102C2A;
+
+
+  // Links
+  --link: var(--brand-deep-teal);
+  --link-hover: #104B47;
+
+
+  // Borders
+  --border: #DED5CC;
+
+
+  // Semantic colors
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --info: #0284C7;
+
+
+  // Shadows
+  --shadow-md: 0 4px 12px rgba(23, 100, 95, 0.08);
+  --shadow-lg: 0 12px 30px rgba(23, 100, 95, 0.12);
+}
+
+
+// --------------------------------------------
+// DARK THEME
+// --------------------------------------------
+
+html.dark {
+
+  // Backgrounds
+  --background: #102C2A;
+  --surface: #173936;
+  --surface-secondary: #204642;
+  --color-coral-light: #63382F;
+
+
+  // Text
+  --foreground: #F3EEE8;
+  --text-primary: #F3EEE8;
+  --text-secondary: #D0DDD8;
+  --text-muted: #A4B9B3;
+
+
+  // Brand actions
+  --primary: #FF6845;
+  --primary-hover: #FF8063;
+  --accent: #FF6845;
+  --button-text: #102C2A;
+
+
+  // Links
+  --link: #F3EEE8;
+  --link-hover: #FF8063;
+
+
+  // Borders
+  --border: #355A55;
+
+
+  // Semantic colors
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --info: #38BDF8;
+
+
+  // Shadows
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+// --------------------------------------------
+// SPACING
+// --------------------------------------------
+
+$spacing-1: 0.25rem;
+$spacing-2: 0.5rem;
+$spacing-3: 0.75rem;
+$spacing-4: 1rem;
+$spacing-5: 1.25rem;
+$spacing-6: 1.5rem;
+$spacing-8: 2rem;
+$spacing-10: 2.5rem;
+$spacing-12: 3rem;
+$spacing-16: 4rem;
+
+
+// --------------------------------------------
+// BORDER RADIUS
+// --------------------------------------------
+
+$radius-sm: 0.25rem;
+$radius-md: 0.5rem;
+$radius-lg: 0.75rem;
+$radius-xl: 1rem;
+$radius-full: 9999px;
+
+
+// --------------------------------------------
+// TYPOGRAPHY
+// --------------------------------------------
+
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 1.875rem;
+$font-size-4xl: 2.25rem;
+
+
+// --------------------------------------------
+// CONTAINER
+// --------------------------------------------
+
+$container-max-width: 1280px;

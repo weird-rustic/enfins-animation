@@ -1,0 +1,808 @@
+.loading {
+    display: grid;
+    min-height: 55vh;
+    place-items: center;
+    color: var(--text-secondary);
+}
+
+.caseStudyPage {
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+.container {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 0 105px;
+    background: var(--surface-secondary);
+
+    .container {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 65px;
+    }
+}
+
+.backLink {
+    display: inline-flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-bottom: -25px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+        color: var(--primary);
+    }
+}
+
+.heroContent {
+    h1 {
+        margin: 17px 0 20px;
+        font-size: clamp(2.5rem, 5vw, 4.2rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.055em;
+    }
+
+    >p {
+        max-width: 600px;
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 1.05rem;
+        line-height: 1.85;
+    }
+}
+
+.conceptLabel {
+    display: block;
+    width: fit-content;
+    padding: 7px 11px;
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--primary) 9%, transparent);
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 32px;
+}
+
+.primaryButton,
+.secondaryButton {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        transform 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease;
+
+    &:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.primaryButton {
+    background: var(--primary);
+    color: #fff;
+
+    &:hover {
+        background: var(--primary-hover);
+    }
+}
+
+.secondaryButton {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+
+    &:hover {
+        border-color: var(--primary);
+    }
+}
+
+.heroVisual {
+    position: relative;
+    display: grid;
+    min-height: 370px;
+    place-items: center;
+}
+
+.visualOrb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    box-shadow: 0 0 80px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.visualCard {
+    position: relative;
+    z-index: 1;
+    width: min(350px, 100%);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-4deg);
+}
+
+.visualHeader {
+    display: flex;
+    gap: 7px;
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+
+    span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--text-muted);
+    }
+}
+
+.visualBody {
+    padding: 28px;
+}
+
+.visualIcon {
+    display: grid;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 24px;
+    place-items: center;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--primary) 13%, transparent);
+    color: var(--primary);
+}
+
+.visualLine,
+.visualLineShort {
+    height: 9px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    background: var(--surface-secondary);
+}
+
+.visualLine {
+    width: 85%;
+}
+
+.visualLineShort {
+    width: 55%;
+    margin-bottom: 24px;
+}
+
+.visualBlocks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    span {
+        height: 65px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-secondary);
+    }
+}
+
+.visualBottom {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+
+    span {
+        width: 30%;
+        height: 8px;
+        border-radius: 10px;
+        background: var(--primary);
+        opacity: 0.45;
+    }
+
+    span:last-child {
+        width: 18%;
+        opacity: 0.2;
+    }
+}
+
+.contextSection,
+.architectureSection,
+.capabilitiesSection,
+.implementationSection,
+.technologySection,
+.relatedSection {
+    padding: 90px 0;
+}
+
+.sectionHeading {
+    max-width: 740px;
+    margin: 0 auto 50px;
+    text-align: center;
+
+    h2 {
+        margin: 0 0 18px;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            color: var(--primary);
+        }
+    }
+
+    >p {
+        margin: 0;
+        color: var(--text-secondary);
+        line-height: 1.85;
+    }
+}
+
+.contextGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 45px;
+}
+
+.contextText {
+    padding-top: 20px;
+
+    p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 1.08rem;
+        line-height: 2;
+    }
+}
+
+.challengeCard {
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+
+    h3 {
+        margin: 17px 0 22px;
+        font-size: 1.3rem;
+    }
+
+    ul {
+        display: grid;
+        gap: 17px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+        line-height: 1.7;
+
+        svg {
+            flex: 0 0 auto;
+            margin-top: 2px;
+            color: var(--primary);
+        }
+    }
+}
+
+.cardIcon {
+    display: grid;
+    width: 55px;
+    height: 55px;
+    place-items: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+.solutionSection {
+    padding: 85px 0;
+    background: var(--surface-secondary);
+}
+
+.solutionGrid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+
+    h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            color: var(--primary);
+        }
+    }
+
+    >p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.95;
+    }
+}
+
+.architectureGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.architectureCard {
+    position: relative;
+    min-height: 190px;
+    padding: 24px 18px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary);
+    }
+
+    h3 {
+        margin: 17px 0 0;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+}
+
+.architectureNumber,
+.capabilityNumber {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.architectureIcon {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    margin-top: 15px;
+    place-items: center;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+.capabilitiesSection {
+    background: var(--surface-secondary);
+}
+
+.capabilitiesGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.capabilityCard {
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+
+    h3 {
+        margin: 14px 0 10px;
+        font-size: 1.15rem;
+    }
+
+    p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+        line-height: 1.8;
+    }
+}
+
+.implementationSection {
+    background: var(--surface);
+}
+
+.timeline {
+    display: grid;
+    max-width: 820px;
+    gap: 0;
+    margin: 0 auto;
+}
+
+.timelineItem {
+    position: relative;
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 22px;
+    padding-bottom: 35px;
+
+    &:not(:last-child)::before {
+        position: absolute;
+        top: 48px;
+        bottom: 0;
+        left: 22px;
+        width: 2px;
+        background: var(--border);
+        content: "";
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+}
+
+.timelineMarker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.timelineContent {
+    padding-top: 3px;
+
+    >span {
+        color: var(--primary);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+    }
+
+    h3 {
+        margin: 8px 0;
+        font-size: 1.2rem;
+    }
+
+    p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+}
+
+.benefitsSection {
+    padding: 85px 0;
+    background: var(--surface-secondary);
+}
+
+.benefitsGrid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 60px;
+
+    h2 {
+        margin: 0 0 20px;
+        font-size: clamp(2rem, 4vw, 2.7rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            color: var(--primary);
+        }
+    }
+
+    >div:first-child>p {
+        margin: 0;
+        color: var(--text-secondary);
+        line-height: 1.85;
+    }
+}
+
+.benefitsList {
+    display: grid;
+    gap: 15px;
+}
+
+.benefitItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+
+    svg {
+        flex: 0 0 auto;
+        margin-top: 2px;
+        color: var(--primary);
+    }
+}
+
+.technologySection {
+    text-align: center;
+}
+
+.technologyList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    span {
+        padding: 12px 17px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+}
+
+.ctaSection {
+    padding: 90px 0;
+    background:
+        radial-gradient(circle at 80% 50%,
+            color-mix(in srgb, var(--primary) 15%, transparent),
+            transparent 40%),
+        var(--surface-secondary);
+}
+
+.ctaContent {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+
+    h2 {
+        margin: 18px 0;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+    }
+
+    >p {
+        max-width: 620px;
+        margin: 0 auto 28px;
+        color: var(--text-secondary);
+        line-height: 1.85;
+    }
+}
+
+.ctaIcon {
+    display: grid;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 24px;
+    place-items: center;
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--primary) 13%, transparent);
+    color: var(--primary);
+}
+
+.relatedHeading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 35px;
+
+    h2 {
+        margin: 0;
+        font-size: clamp(1.7rem, 3vw, 2.3rem);
+        font-weight: 800;
+    }
+
+    >a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--primary);
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-decoration: none;
+    }
+}
+
+.relatedGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.relatedCard {
+    display: flex;
+    min-height: 220px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary);
+    }
+
+    >span {
+        color: var(--primary);
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    h3 {
+        margin: 13px 0 9px;
+        font-size: 1.05rem;
+    }
+
+    p {
+        margin: 0 0 18px;
+        color: var(--text-secondary);
+        font-size: 0.83rem;
+        line-height: 1.7;
+    }
+
+    >svg {
+        margin-top: auto;
+        color: var(--primary);
+    }
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .hero .container {
+        gap: 30px;
+    }
+
+    .architectureGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .container {
+        width: min(100% - 36px, 560px);
+    }
+
+    .hero {
+        padding: 45px 0 70px;
+
+        .container {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+    }
+
+    .backLink {
+        margin-bottom: 0;
+    }
+
+    .heroVisual {
+        min-height: 300px;
+    }
+
+    .visualOrb {
+        width: 240px;
+        height: 240px;
+    }
+
+    .visualCard {
+        max-width: 310px;
+    }
+
+    .heroActions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primaryButton,
+    .secondaryButton {
+        width: 100%;
+    }
+
+    .contextSection,
+    .architectureSection,
+    .capabilitiesSection,
+    .implementationSection,
+    .technologySection,
+    .relatedSection,
+    .solutionSection,
+    .benefitsSection,
+    .ctaSection {
+        padding: 65px 0;
+    }
+
+    .contextGrid,
+    .solutionGrid,
+    .benefitsGrid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .architectureGrid,
+    .capabilitiesGrid,
+    .relatedGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .architectureCard {
+        min-height: auto;
+    }
+
+    .relatedHeading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .primaryButton,
+    .secondaryButton,
+    .architectureCard,
+    .relatedCard {
+        transition: none;
+    }
+}

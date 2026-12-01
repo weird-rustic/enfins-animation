@@ -1,0 +1,782 @@
+.servicesPage {
+    width: 100%;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+// ------------------------------------------
+// Shared styles
+// ------------------------------------------
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.sectionHeader {
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+    text-align: center;
+
+    h2 {
+        margin-top: 0.85rem;
+        color: var(--text-primary);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.045em;
+
+        span {
+            color: var(--primary);
+        }
+    }
+
+    p {
+        max-width: 620px;
+        margin: 1rem auto 0;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+}
+
+// ------------------------------------------
+// Hero
+// ------------------------------------------
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 7rem 0 6.5rem;
+    background: linear-gradient(135deg,
+            var(--background) 0%,
+            var(--surface-secondary) 100%);
+}
+
+.heroGlow {
+    position: absolute;
+    z-index: -1;
+    top: -220px;
+    right: -150px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.07;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.heroContainer {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+.heroContent {
+    h1 {
+        max-width: 750px;
+        margin-top: 1.2rem;
+        color: var(--text-primary);
+        font-size: clamp(2.8rem, 5vw, 4.5rem);
+        font-weight: 850;
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+
+        span {
+            display: block;
+            color: var(--primary);
+        }
+    }
+}
+
+.heroDescription {
+    max-width: 600px;
+    margin-top: 1.6rem;
+    color: var(--text-secondary);
+    font-size: 1.08rem;
+    line-height: 1.9;
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.primaryButton,
+.secondaryButton,
+.ctaButton {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 0.85rem 1.4rem;
+    border-radius: 9px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.primaryButton {
+    color: #ffffff;
+    background: var(--primary);
+
+    &:hover {
+        background: var(--primary-hover);
+    }
+}
+
+.secondaryButton {
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    background: var(--surface);
+
+    &:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+}
+
+// ------------------------------------------
+// Hero visual
+// ------------------------------------------
+
+.heroVisual {
+    display: grid;
+    min-height: 420px;
+    place-items: center;
+}
+
+.visualCard {
+    width: min(100%, 410px);
+    padding: 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+
+.visualHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.visualBrand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 850;
+    letter-spacing: 0.12em;
+}
+
+.visualStatus {
+    color: var(--text-muted);
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.visualCore {
+    display: flex;
+    min-height: 185px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    text-align: center;
+
+    strong {
+        color: var(--text-primary);
+        font-size: 1.1rem;
+    }
+
+    span {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+    }
+}
+
+.coreIcon {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 0.3rem;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    color: var(--primary);
+    background: var(--surface-secondary);
+}
+
+.visualGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+
+    div {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 1rem 0.3rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        color: var(--primary);
+        background: var(--surface-secondary);
+    }
+
+    span {
+        color: var(--text-secondary);
+        font-size: 0.72rem;
+        font-weight: 700;
+    }
+}
+
+.visualFooter {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+
+    span {
+        width: 7px;
+        height: 7px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: var(--success);
+    }
+}
+
+// ------------------------------------------
+// Introduction
+// ------------------------------------------
+
+.introduction {
+    padding: 6rem 0;
+}
+
+.introductionGrid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+    gap: 5rem;
+
+    h2 {
+        margin-top: 1rem;
+        color: var(--text-primary);
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            display: block;
+            color: var(--primary);
+        }
+    }
+}
+
+.introductionContent {
+    p {
+        color: var(--text-secondary);
+        font-size: 1.03rem;
+        line-height: 1.9;
+
+        &+p {
+            margin-top: 1.1rem;
+        }
+    }
+}
+
+// ------------------------------------------
+// Service cards
+// ------------------------------------------
+
+.serviceSection {
+    padding: 6rem 0;
+    background: var(--surface-secondary);
+}
+
+.servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3rem;
+}
+
+.serviceCard {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow-md);
+    }
+
+    h3 {
+        margin-top: 1.4rem;
+        color: var(--text-primary);
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.35;
+    }
+}
+
+.serviceCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.serviceIcon {
+    display: grid;
+    width: 55px;
+    height: 55px;
+    place-items: center;
+    border-radius: 15px;
+    color: var(--primary);
+    background: var(--surface-secondary);
+}
+
+.serviceNumber {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.serviceDescription {
+    min-height: 105px;
+    margin-top: 0.8rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.capabilities {
+    margin-top: 1.3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+
+    h4 {
+        color: var(--text-primary);
+        font-size: 0.87rem;
+        font-weight: 800;
+    }
+
+    ul {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        color: var(--text-secondary);
+        font-size: 0.84rem;
+        line-height: 1.5;
+
+        svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--success);
+        }
+    }
+}
+
+.technologyTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.4rem;
+
+    span {
+        padding: 0.4rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text-secondary);
+        background: var(--surface-secondary);
+        font-size: 0.7rem;
+        font-weight: 650;
+    }
+}
+
+.serviceLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    color: var(--primary);
+    font-size: 0.86rem;
+    font-weight: 750;
+
+    &:hover {
+        color: var(--primary-hover);
+    }
+}
+
+// ------------------------------------------
+// Delivery approach
+// ------------------------------------------
+
+.deliverySection {
+    padding: 6rem 0;
+}
+
+.deliveryGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.deliveryCard {
+    min-width: 0;
+    padding: 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+
+    h3 {
+        margin-top: 1.5rem;
+        color: var(--text-primary);
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+
+    p {
+        margin-top: 0.7rem;
+        color: var(--text-secondary);
+        font-size: 0.86rem;
+        line-height: 1.75;
+    }
+}
+
+.deliveryCardTop {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+
+    >span {
+        display: grid;
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--primary);
+        background: var(--surface-secondary);
+        font-size: 0.9rem;
+        font-weight: 850;
+    }
+}
+
+.deliveryConnector {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+}
+
+// ------------------------------------------
+// Engagement models
+// ------------------------------------------
+
+.engagementSection {
+    padding: 6rem 0;
+    background: var(--surface-secondary);
+}
+
+.engagementGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3rem;
+}
+
+.engagementCard {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+
+    h3 {
+        margin-top: 1.3rem;
+        color: var(--text-primary);
+        font-size: 1.2rem;
+        font-weight: 800;
+    }
+
+    p {
+        margin-top: 0.8rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.4rem;
+        color: var(--primary);
+        font-size: 0.85rem;
+        font-weight: 750;
+    }
+}
+
+.engagementIcon {
+    display: grid;
+    width: 55px;
+    height: 55px;
+    place-items: center;
+    border-radius: 15px;
+    color: var(--primary);
+    background: var(--surface-secondary);
+}
+
+// ------------------------------------------
+// Closing CTA
+// ------------------------------------------
+
+.ctaSection {
+    padding: 5rem 0;
+}
+
+.ctaContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3.5rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface-secondary);
+
+    h2 {
+        max-width: 750px;
+        margin-top: 0.8rem;
+        color: var(--text-primary);
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 850;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+
+        span {
+            color: var(--primary);
+        }
+    }
+
+    p {
+        max-width: 650px;
+        margin-top: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.8;
+    }
+}
+
+.ctaEyebrow {
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.ctaButton {
+    flex-shrink: 0;
+    color: #ffffff;
+    background: var(--primary);
+
+    &:hover {
+        background: var(--primary-hover);
+    }
+}
+
+// ------------------------------------------
+// Responsive layouts
+// ------------------------------------------
+
+@media (max-width: 1100px) {
+    .heroContainer {
+        gap: 2rem;
+    }
+
+    .servicesGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .deliveryGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .introductionGrid {
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 5rem 0 4rem;
+    }
+
+    .heroContainer {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .heroContent {
+        h1 {
+            font-size: clamp(2.5rem, 9vw, 3.6rem);
+        }
+    }
+
+    .heroVisual {
+        min-height: 350px;
+    }
+
+    .introduction {
+        padding: 4.5rem 0;
+    }
+
+    .introductionGrid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .serviceSection,
+    .deliverySection,
+    .engagementSection {
+        padding: 4.5rem 0;
+    }
+
+    .deliveryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .engagementGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .ctaContainer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 2.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 4rem;
+    }
+
+    .heroActions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primaryButton,
+    .secondaryButton {
+        width: 100%;
+    }
+
+    .heroVisual {
+        min-height: 300px;
+    }
+
+    .visualCard {
+        padding: 1.1rem;
+    }
+
+    .visualStatus {
+        font-size: 0.48rem;
+    }
+
+    .visualGrid {
+        gap: 0.35rem;
+
+        div {
+            padding: 0.8rem 0.2rem;
+        }
+
+        span {
+            font-size: 0.65rem;
+        }
+    }
+
+    .servicesGrid,
+    .deliveryGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .serviceDescription {
+        min-height: auto;
+    }
+
+    .ctaContainer {
+        padding: 1.7rem;
+    }
+
+    .ctaButton {
+        width: 100%;
+    }
+}
+
+// ------------------------------------------
+// Reduced motion accessibility
+// ------------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+
+    .primaryButton,
+    .secondaryButton,
+    .ctaButton,
+    .serviceCard {
+        transition: none;
+    }
+
+    .primaryButton:hover,
+    .secondaryButton:hover,
+    .ctaButton:hover,
+    .serviceCard:hover {
+        transform: none;
+    }
+}

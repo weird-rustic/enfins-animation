@@ -1,0 +1,111 @@
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navLink {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: var(--primary);
+    }
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.consultation {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.1rem;
+    border-radius: 0.5rem;
+    color: #102C2A;
+    background: var(--brand-coral);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background 0.2s ease;
+
+    &:hover {
+        background: var(--primary-hover);
+    }
+}
+
+.mobileContact,
+.menuButton {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .navigation {
+        gap: 1rem;
+    }
+
+    .links {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .links {
+        position: absolute;
+        z-index: 20;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 1rem 1.5rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--background);
+        box-shadow: var(--shadow-md);
+    }
+
+    .mobileOpen {
+        display: flex;
+    }
+
+    .navLink {
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mobileContact {
+        display: block;
+        padding: 1rem 0 0.25rem;
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .consultation {
+        display: none;
+    }
+
+    .menuButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        color: var(--text-primary);
+        background: var(--surface);
+        cursor: pointer;
+    }
+}
