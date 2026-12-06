@@ -81,11 +81,15 @@
 .orbitOne {
     width: 170px;
     height: 170px;
+
+    animation: orbitPulse 6s ease-in-out infinite;
 }
 
 .orbitTwo {
     width: 240px;
     height: 240px;
+
+    animation: orbitPulse 6s ease-in-out infinite reverse;
 }
 
 .centerIcon {
@@ -100,6 +104,8 @@
     color: #ffffff;
     background: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(12px);
+
+    animation: centerIconFloat 5s ease-in-out infinite;
 }
 
 .visualLabel {
@@ -306,6 +312,32 @@
     }
 }
 
+// Floating illustration animations
+
+@keyframes orbitPulse {
+
+    0%,
+    100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.035;
+    }
+}
+
+@keyframes centerIconFloat {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
 @media (max-width: 1000px) {
     .mainGrid {
         grid-template-columns: 1fr 1fr;
@@ -364,6 +396,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+    .orbitOne,
+    .orbitTwo,
+    .centerIcon {
+        animation: none;
+    }
 
     .valueCard,
     .learnMore {
