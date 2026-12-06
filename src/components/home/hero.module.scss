@@ -168,6 +168,8 @@
     background: var(--surface);
     box-shadow: var(--shadow-md);
     transform: rotate(1deg);
+
+    animation: dashboardFloat 7s ease-in-out infinite;
 }
 
 .dashboardHeader {
@@ -362,6 +364,8 @@
     border-radius: 0.75rem;
     background: var(--surface);
     box-shadow: var(--shadow-md);
+
+    animation: floatingCardFloat 5s ease-in-out infinite;
 }
 
 .floatingIcon {
@@ -398,6 +402,32 @@
     color: var(--text-muted);
     font-size: 0.78rem;
     text-align: center;
+}
+
+// Floating visual animations
+
+@keyframes dashboardFloat {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+@keyframes floatingCardFloat {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
 }
 
 // Responsive layout
@@ -527,6 +557,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+    .dashboard,
+    .floatingCard {
+        animation: none;
+    }
 
     .primaryButton,
     .secondaryButton {
